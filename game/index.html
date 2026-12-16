@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny Solstice Fair — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="game-title">SUNNY SOLSTICE FAIR</div>
+      <div id="scene-name">Scene 1 · Fruit Row</div>
+    </div>
+    <div id="counter-wrap">
+      <div id="counter">8 LEFT</div>
+      <div id="progress-track"><div id="progress-fill"></div></div>
+      <div id="found-label">0 of 8 found · 96 differences in the fair</div>
+    </div>
+    <div id="stats">
+      <div class="stat"><span id="timer">0:00</span><label>TIME</label></div>
+      <div class="stat"><span id="streak">×0</span><label>STREAK</label></div>
+      <div class="stat"><span id="stars">☆☆☆</span><label>STARS</label></div>
+      <div class="stat"><span id="score">0</span><label>SCORE</label></div>
+    </div>
+  </header>
+
+  <section id="panels">
+    <figure class="panel-card">
+      <figcaption><span class="panel-tag tag-a">ORIGINAL</span><span class="panel-hint">click a difference</span></figcaption>
+      <div class="canvas-wrap"><canvas id="panel-a" width="640" height="520"></canvas></div>
+    </figure>
+    <div id="vs-badge">VS</div>
+    <figure class="panel-card">
+      <figcaption><span class="panel-tag tag-b">CHANGED</span><span class="panel-hint">or click here</span></figcaption>
+      <div class="canvas-wrap"><canvas id="panel-b" width="640" height="520"></canvas></div>
+    </figure>
+    <canvas id="zoom-lens" width="220" height="220" hidden></canvas>
+  </section>
+
+  <nav id="toolbar">
+    <button id="btn-hint" type="button">💡 HINT <kbd>H</kbd></button>
+    <button id="btn-zoom" type="button">🔍 2.1× ZOOM <kbd>Z</kbd></button>
+    <button id="btn-gallery" type="button">🎪 12-SCENE GALLERY <kbd>G</kbd></button>
+    <button id="btn-mode" type="button">🌼 COZY MODE</button>
+    <button id="btn-pause" type="button">⏸ PAUSE <kbd>P</kbd></button>
+    <button id="btn-restart" type="button">↺ RESTART</button>
+    <button id="btn-next" type="button">NEXT SCENE ▶</button>
+  </nav>
+  <div id="message" role="status">Two sunny fair pictures, 8 sneaky changes. Find them all!</div>
+</main>
+
+<div id="overlay" hidden>
+  <div id="overlay-card">
+    <h2 id="overlay-title">Gallery</h2>
+    <p id="overlay-text"></p>
+    <div id="gallery-grid"></div>
+    <div id="overlay-actions">
+      <button id="btn-overlay-main" type="button">Continue</button>
+      <button id="btn-overlay-close" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
